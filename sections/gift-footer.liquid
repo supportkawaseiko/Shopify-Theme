@@ -2,14 +2,7 @@
   <div class="cv-footer__grid">
     <div><a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">{% if settings.logo != blank %}{{ settings.logo | image_url: width: 480 | image_tag: loading: 'lazy', class: 'cv-footer__logo', widths: '240,480', sizes: '240px' }}{% else %}{{ shop.name | escape }}{% endif %}</a><p>Personalized gifts.<br>Made for your moments.</p></div>
     {% for block in section.blocks %}
-      {% if block.type == 'social-links' %}
-        <div class="cv-footer__social" {{ block.shopify_attributes }}>
-          <h2>{{ block.settings.heading | default: 'Follow us' | escape }}</h2>
-          {% content_for 'block', type: 'social-links', id: block.id %}
-        </div>
-      {% else %}
-        <div {{ block.shopify_attributes }}><h2>{{ block.settings.heading | escape }}</h2><ul class="list-unstyled">{% for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}</ul></div>
-      {% endif %}
+      <div {{ block.shopify_attributes }}><h2>{{ block.settings.heading | escape }}</h2><ul class="list-unstyled">{% for link in block.settings.menu.links %}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{% endfor %}</ul></div>
     {% endfor %}
     <div class="cv-footer__contact">
       <h2>{{ section.settings.contact_heading | escape }}</h2>
@@ -100,21 +93,9 @@
           "label": "Menu"
         }
       ]
-    },
-    {
-      "type": "social-links",
-      "name": "Social links",
-      "settings": [
-        {
-          "type": "text",
-          "id": "heading",
-          "label": "Heading",
-          "default": "Follow us"
-        }
-      ]
     }
   ],
-  "max_blocks": 3,
+  "max_blocks": 2,
   "presets": [
     {
       "name": "Gift shop footer"
