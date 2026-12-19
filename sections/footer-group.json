@@ -405,9 +405,11 @@
         "social"
       ],
       "settings": {
-        "email": "support@customversal.com",
-        "help_link": "shopify://pages/faqs",
-        "club_link": "shopify://pages/club"
+        "contact_heading": "Contact Us",
+        "contact_address": "1500 N Grant St, STE N, Denver CO 80203\nUnited States",
+        "contact_company": "Hipppolord LLC",
+        "contact_tagline": "Just a gift that keep your memory",
+        "email": "support@customversal.com"
       }
     }
   },
